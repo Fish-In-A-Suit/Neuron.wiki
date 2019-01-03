@@ -8,3 +8,6 @@
 
 ## Networking
 * [Firebase how to](https://github.com/Fish-In-A-Suit/Neuron/wiki/Firebase-how-to)
+
+## Other
+* [Gradle](https://github.com/Fish-In-A-Suit/Neuron/wiki/Gradle)
