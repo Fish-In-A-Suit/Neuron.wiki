@@ -1155,6 +1155,13 @@ That's it. The entire structure of the module remains the same, but it now opera
 
 When you want to build the **AAR** file, select the library module in the Project window and then click **Build > Build APK**.
 
+## Github related
+### Adding your android studio project to github
+* Download git and install it in your system
+* Open the project in AS and go to **File->Settings->Version Control->GitHub**
+* On the right, change **Auth Type** to **password** and log in with your email (under `Login:` field) and password (under `Password:` field). Click ok.
+* Go to **VCS->Import into Version Control->Share project on GitHub**. Create a new name for a new repository for your project and then tick all of the files to add all of them to github. Done!
+
 ## Simple how-to's
 * To create a Uri: `Uri googleAddress = Uri.parse("https://www.google.com");`
 * To change colour of the line of _EditText_ view, change the `android:backgroundTint` property.
