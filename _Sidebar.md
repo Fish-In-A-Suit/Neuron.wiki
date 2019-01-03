@@ -1,5 +1,6 @@
 ## Design
 * [Adobe AE how to](https://github.com/Fish-In-A-Suit/Neuron/wiki/Adobe-After-Effects-How-To)
+* [Adobe Illustrator how to](https://github.com/Fish-In-A-Suit/Neuron/wiki/Adobe-Illustrator-how-to)
 
 
 ## Programming
