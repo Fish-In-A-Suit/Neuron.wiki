@@ -11,3 +11,4 @@
 
 ## Other
 * [Gradle](https://github.com/Fish-In-A-Suit/Neuron/wiki/Gradle)
+* [FAQ](https://github.com/Fish-In-A-Suit/Neuron/wiki/FAQ)
