@@ -5,7 +5,7 @@ There are two ways to register, however. One is using your google account and th
 
 ### Registering through RegisterActivity
 _RegisterActivity_ consists of the following elements:
-* `EditText firstName - to get the first name of the user
+* `EditText firstName` - to get the first name of the user
 * `EditText lastName`- to get the last name of the user
 * `EditText username`- to get the username (the name which will be displayed to others)
 * `EditText password`and `EditText repeatPassword`to get the password of the user
