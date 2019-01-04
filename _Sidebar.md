@@ -4,6 +4,7 @@
 
 
 ## Programming
+[Neuron documentation](https://github.com/Fish-In-A-Suit/Neuron/wiki/Neuron-documentation)
 * [Android how to](https://github.com/Fish-In-A-Suit/Neuron/wiki/Android-how-to)
 
 ## Networking
