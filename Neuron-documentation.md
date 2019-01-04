@@ -13,3 +13,7 @@ _RegisterActivity_ consists of the following elements:
 * `RadioButton male`and `RadioButton female`so the user can specify their sex
 * `SpinnerWithTitle month`, `SpinnerWithTitle year` and `EditText day`so the user can specify their birthday. 
 * `Checkbox acceptTermsAndPrivacy`so the user accepts the terms of use and privacy policy
+
+Most of the above views are associated with corresponding text views, so that probable mistakes which the user can make during the registration process can be reported back to the user. These are: TYPE THESE IN!
+
+Then, there is also the register button, which is of prime importance to this activity,since it is the button which will attempt to register the user to the server. 
