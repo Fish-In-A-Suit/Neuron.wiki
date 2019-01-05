@@ -1155,6 +1155,30 @@ That's it. The entire structure of the module remains the same, but it now opera
 
 When you want to build the **AAR** file, select the library module in the Project window and then click **Build > Build APK**.
 
+
+### Change tablayout highlight color
+To change the color when a tab in a tablayout is pressed, add the **app:tabRippleColor** to the TabLayout and set it to a custom color. To make the ripple disappear, set the `tabRippleColor` to a transparent color:
+
+```xml
+<android.support.design.widget.TabLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/login_tablayout"
+            android:layout_width="60dp"
+            android:layout_height="15dp"
+            android:layout_marginBottom="16dp"
+            android:background="@color/transparent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="1.0"
+            app:tabBackground="@drawable/login_googleregister_tabitem_background"
+            app:tabGravity="center"
+            app:tabIndicatorHeight="0dp"
+            app:tabRippleColor="@color/transparent">
+
+            <!-- define tabs here! -->
+```
+
 ## Github related
 ### Adding your android studio project to github
 * Download git and install it in your system
