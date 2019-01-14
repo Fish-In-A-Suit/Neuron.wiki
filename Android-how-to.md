@@ -1193,3 +1193,4 @@ To change the color when a tab in a tablayout is pressed, add the **app:tabRippl
 * To set the color of the cursor in an edittext to color of the text used in that edittext, set **android:textCursorDrawable** to `@null`: `android:textCursorDrawable="@null"`
 * If text in a button is all uppercase, add this attribute: `android:textAllCaps="false"
 * To change the color of the navigation bar (ie, the bar where the home/back buttons are), use the method `getWindow().setNavigationBarColor(getResources().getColor(COLOR_ID));`. Make sure it to call it before setting the content view. Another method would be to add `android:navigationBarColor` attribute to the style which is used by the activity whose action bar color you wish to change.
+* To adjust how many items a TextBox can have, use add the **android:maxLength** property.
