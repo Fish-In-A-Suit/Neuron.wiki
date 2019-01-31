@@ -1179,6 +1179,19 @@ To change the color when a tab in a tablayout is pressed, add the **app:tabRippl
             <!-- define tabs here! -->
 ```
 
+### How to make a viewpager not "forget" the state of a child fragment "page"
+a _ViewPager_ instance contains a child adapter (ex. _FragmentStateAdapter_), which holds all of the fragments which are to be displayed by the _ViewPager_. Suppose that you populate the ViewPager with three fragments: FragmentA, FragmentB and FragmentC, where FragmentA is the first displayed fragment in the ViewPager. Each of the fragments has it's unique user interface, which can respond to user events (for example, changing colour of a textbox if a user enters erroneous information). Suppose that user makes some actions in FragmentA, let's say that he specifies his name and password. Then, when the user scrolls to the last fragment (FragmentC), all of the state from FragmentA is lost.
+
+This is a cause of offscrenPageLimit of the ViewPager instance. This variable defines how many offscreen "pages" (fragments in our case) the ViewPager can keep track of. By default, this value is 1 - the viewpager can only keep track of one "page" (fragment). So when user scrolls from FragmentA to FragmentB, FragmentA is specified as offscreen. But when the user scrolls from FragmentB to FragmentC, FragmentB replaces the offscreen FragmentA. One offscreen fragment is already kept in memory, and since the offscreenPageLimit is 1, FragmentB is the only fragment that will be kept in memory, which results in FragmentA being stopped (first paused, then stopped, then it's view is destroyed).
+
+The solution is to increase the amount of pages that the ViewPager can keep in memory by setting the offscreen page limit to a greater value than one. To make the ViewPager remember all of the "pages" (fragments) associated with it and never lose state, use:
+```java
+ViewPager vp; //make sure to initialize it
+
+vp.setOffscreenPageLimit(vp.getAdapter().getCount()-1);
+```
+This sets the offscreenPageLimit to one less than the amount of "pages" (fragments) that are associated with the ViewPager. Note that to get the correct value, you have to first query for the adapter of the ViewPager and it's count (since this is where the fragments are kept). If you are to call `getChildCount()` of the _ViewPager_ itself, it's not going to return the correct value, since the child is the _ViewPager_'s adapter.
+
 ## Github related
 ### Adding your android studio project to github
 * Download git and install it in your system
