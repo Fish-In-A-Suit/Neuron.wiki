@@ -1028,17 +1028,6 @@ Here's how this spinner should be used:
 ### Responding to multiple button states
 There are several button states which you can respond to from the xml definition for the background of the button. This will display how to make the button grayed out until it's disabled, and then colour it when enabled, but also provide a different color when the button is pressed. To achieve this, you have to use not only one, but two selectors: first one to choose between `android:state_enabled="false"` and `android:state_enabled="true"` and the second one (which is defined within `android:state_enabled="true"` to choose between `android:state_pressed="false"` and `android:state_pressed="true"` values.
 
-Example:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-<item android:state_pressed="true" android:state_focused="true" android:color="@color/login_loginbutton_text_color_clicked"/>
-<item android:state_focused="true" android:state_pressed="false" android:color="@color/login_loginbutton_text"/>
-<item android:state_focused="false" android:state_pressed="true" android:color="@color/login_loginbutton_text_color_clicked"/>
-<item android:color="@color/login_loginbutton_text"/>
-</selector>
-```
-
 ### Change button tint of a view during runtime
 Out of many methods I've tried, this is the only way to successfully change the background tint of a View during runtime.
 
