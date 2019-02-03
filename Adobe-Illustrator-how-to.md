@@ -22,3 +22,7 @@
 
 ### Add a border around a shape
 * Enable the **stroke** and pick the stroke color (under Edit, where you can also pick the fill color), then also specify the stroke width.
+
+
+### Round off stroke at it's ends
+* Select your stroke, go to the **Apperance** panel and click on where it says _"Stroke"_ and specify the **stroke cap**.
