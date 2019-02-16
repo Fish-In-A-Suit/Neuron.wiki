@@ -38,12 +38,23 @@ The following Views correspond to the eponymous Views from RegisterActivity. The
 * **Button registerButton**
 
 The following View also correspond to the eponymous Views from RegisterActivity, just that they are used to inform the user about any errors and mistakenly (ex. if the user specified a character that is not allowed) specified data during the registration process:
-* **Textview firstNameErrorView**
-* **TextView lastNameErrorView**
-* **TextView usernameErrorView**
-* **TextView passwordErrorView**
-* **TextView repeatPasswordErrorView**
+* **Textview firstNameErrorView** - possible errors: first name is too short or first name contains invalid characters
+* **TextView lastNameErrorView** - possible errors: last name is too short or last name contains invalid characters
+* **TextView usernameErrorView** - possible errors: username is too short or username contains invalid characters
+* **TextView passwordErrorView** - possible errors: password too short or passwords don't match
+* **TextView repeatPasswordErrorView** - possible errors: password too short or passwords don't match
 * **TextView emailErrorView**
 * **TextView sexErrorView**
-* **TextView dayErrorView**
+* **TextView dayErrorView** - possible errors: day specified is not allowed (only 31 days in a month)
 * **TextView acceptErrorView**
+
+To use the Registration class, you must first use it's constructor and provide all of the requested variables. Note that the first parameter refers to the Context of the activity which contains all of the other parameters:
+```java
+public Registration(Context context, EditText firstName, EditText lastName, EditText userName, EditText password, EditText repeatPassword, EditText email, RadioButton male, RadioButton female, Spinner month, EditText day,
+                        Spinner year, CheckBox acceptTermAndPrivacy, Button registerButton) {
+```
+
+Then, to actually start the registration process (ie, start listening for changes in the views provided to the constructor), you must call the **startRegistrationProcess()**. This method configures listeners on all of the previously input parameters, which denotes the beginning of the registration process:
+* **EditText firstName**: TextChangedListener is configured. There are two conditions which must be fulfilled if the firstName is considered eligible: **sufficientLength** and **noIllegalCharacters**. On each text changed event, these two conditions are checked (`RegistrationUtilities.checkFirstNameLength`, `RegistrationUtilities.checkNameAllowedCharacters`). If both conditions are true, then the **eligibleFirstName** boolean in **registrationEligibility** is set to true: `registrationEligibility.setEligibleFirstName(true)`. Else the **eligibleFirstName** in **registrationEligibility** is set to false and the user is informed about the appropriate error which they have made.
+* **EditText lastName** The process is the same as for the first name, apart from the fact that the field that is to be deterimined in **registrationEligibility** is **eligibleLastName**.
+* **EditText username** The process is the same as with the first/last name, just that the conditions (sufficientLength and noIllegalCharacters) are checked with `RegistrationUtilities.checkUsernameLength` and `RegistrationUtilities.checkUsernameAllowedCharacters` methods.
