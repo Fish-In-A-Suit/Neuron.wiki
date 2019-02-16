@@ -114,3 +114,6 @@ The **anchor point** of an object is the point relative to which transformations
 * go **File --> Scripts --> Scale composition**
 * specify new dimensions/scale factor
 
+### Edit duration of the animation
+* go to **Composition** --> **Composition settings** and then change the duration.
+
