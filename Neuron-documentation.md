@@ -48,6 +48,8 @@ The following View also correspond to the eponymous Views from RegisterActivity,
 * **TextView dayErrorView** - possible errors: day specified is not allowed (only 31 days in a month)
 * **TextView acceptErrorView**
 
+For the error display views to work correctly, you have to call the following method: `public void initalizeErrorDisplayViews(TextView firstNameErrorView, TextView lastNameErrorView, TextView usernameErrorView, TextView passwordErrorView, TextView repeatPasswordErrorView, TextView emailErrorView, TextView sexErrorView, TextView dayErrorView, TextView acceptErrorView)` 
+
 To use the Registration class, you must first use it's constructor and provide all of the requested variables. Note that the first parameter refers to the Context of the activity which contains all of the other parameters:
 ```java
 public Registration(Context context, EditText firstName, EditText lastName, EditText userName, EditText password, EditText repeatPassword, EditText email, RadioButton male, RadioButton female, Spinner month, EditText day,
