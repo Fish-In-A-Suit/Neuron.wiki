@@ -84,5 +84,18 @@ DatabaseUser incompleteDatabaseUser = LoginNetworking.determineSignInSuccess(req
 This method determines the success of the google sign in (if the user has chosen/specified a valid google account), queries the name and email (and id, photo and phoneURL which aren't used yet), calls `firebaseAuthWithGoogle(account, sourceActivity, targetActivityClass, viewTab);` (which attempts to authenticate the google user to the firebase server), and then (after the `firebaseAuthWithGoogle` method is finished) returns the incomplete instance of _DatabaseUser_: `return new DatabaseUser("", accountName, accountEmail, null, null);` (username isn't yet speciefied, as aren't sex or birthday).
 
 The **firebaseAuthWithGoogle(GoogleSignInAccount account , final Activity sourceActivity, final Class targetActivityClass, final ViewTab tab)** method tries to authenticate a google-sign-in user to the firebase servers. If the user is a completely new (ie hasn't logged in with google before), then the specified ViewTab is shown (that is, the **login_after_google_signup_collection**, in my case), which forces the user to specify further data about their account. If the user has already logged in with google before, then this method automatically proceeds to the activity specified by `targetActivityClass`.
-* if the user is new is checked via: `task.getResult().getAdditionalUserInfo().isNewUser()`
+* Note: if the user is new is checked via: `task.getResult().getAdditionalUserInfo().isNewUser()`
+
+**CONSTRUCTION OF THE VIEWTAB WHICH COLLECTS ADDITIONAL USER INFORMATION IF THE GOOGLE-SIGN-IN USER IS NEW**
+Google users which are logging in (registering) for the first time lack some information, which is needed to properly store the user on the database. These three pieces of information are the user's **username**, **sex** and **birthday**. 
+
+To collect this information, a _ViewTab_ instance holding three fragments is shown in _LoginActivity_. The _Fragment_s pf the ViewTab (**login_after_google_signup_collection**) are:
+* UsernameTab
+* SexTab
+* BirthdayTab
+Do note that the naming is to some extent misleading. All of the above "tabs" are actually _Fragment_ instances, but have been named as "tabs" due to the fact that they are used in a _ViewTab_ instance.
+
+Do also note that **ViewTab** is of my own creation. I've created this class to bridge the gap between _ViewPager_ and _TabLayout_ classes. This class is actually container, which holds one _ViewPager_ instance and the associated _TabLayout_ instance. It also provides several methods, such as `hide` or `unhide`, to hide or unhide the entire _ViewTab_ instance (achieved by hiding both the _ViewPager_ and the associated _TabLayout_ instance). 
+
+
 
