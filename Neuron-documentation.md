@@ -239,6 +239,18 @@ neuron-backbone
               + - email: "skorjanc.aljosa@gmail.com"
               + - fullName: "Aljoša Škorjanc"
               + - sex: "Male"
-
-
 ```
+User registration data is send to the database via a **DatabaseUser** instance. Each DatabaseUser instance has the following fields:
+* username
+* fullname
+* email
+* sex
+* birthday
+In short, it containts all of the fields which are needed to register a user to the database. Each _DatabaseUser_ instance implements the **Networkable** interface, which demands the method `sendDataToDatabase()` to be implemented. This is the implementation of this method in the _DatabaseUser_ class:
+```java
+@Override
+    public void sendDataToDatabase() {
+        DatabaseNetworking.getDatabaseReference().child(Constants.DATABASE_USER_DATA_LOCATION).child(username).setValue(this);
+    }
+```
+First, the reference to the rood node is queried (the **neuron-backbone** node; `DatabaseNetworking.getDatabaseReference()`) and from that node, the child specified under **Constants.DATABASE_USER_DATA_LOCATION** (`"user_data"`) is queried (`.child(Constants.DATABASE_USER_DATA_LOCATION)`) and from that child node, a new child node is queried (or created if not found) using the **username** of the _DatabaseUser_ instance (`.child(username)`) and setting the _DatabaseUser_ itself as the value of the queried (or newly created) node (`.setValue(this)`).
