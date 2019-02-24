@@ -205,3 +205,40 @@ Calling the start method on **afterGoogleSignUpManager** results in that instanc
 If data across all three different _Fragment_s is correctly specified, then all three register buttons on all three fragments are enabled, which allow the user to register to the database.
 
 If any of the register buttons are clicked, then the user instance is first stored on the database by calling `databaseUser.sendDataToDatabase();` and then launching the main activity `GeneralTools.launchNewActivity(context, MainActivity.class);`
+
+## Storing data on the firebase database
+### Storing registered user data
+The following five variables are important when it comes to storing data for a user:
+* username
+* birthday
+* email
+* full name
+* sex
+
+Registered user data is stored on the database under the **user_data** branch. Each new user has their unique node (which is the child of **user_data**), which can be queried using the **username** of the user. This is the database structure of the user_data node:
+```
+neuron-backbone
+  |
+  + - user_data
+        |
+        + - USERNAME
+              |
+              + - BIRTHDAY
+              + - EMAIL
+              + - FULLNAME
+              + - SEX
+
+//this is an example of a real user registered to the database:
+neuron-backbone
+  |
+  + - user_data
+        |
+        + - Cokomajstr
+              |
+              + - birthday: "APRIL 23 2001"
+              + - email: "skorjanc.aljosa@gmail.com"
+              + - fullName: "Aljoša Škorjanc"
+              + - sex: "Male"
+
+
+```
