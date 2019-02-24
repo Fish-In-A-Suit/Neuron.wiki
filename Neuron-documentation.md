@@ -254,3 +254,5 @@ In short, it containts all of the fields which are needed to register a user to 
     }
 ```
 First, the reference to the rood node is queried (the **neuron-backbone** node; `DatabaseNetworking.getDatabaseReference()`) and from that node, the child specified under **Constants.DATABASE_USER_DATA_LOCATION** (`"user_data"`) is queried (`.child(Constants.DATABASE_USER_DATA_LOCATION)`) and from that child node, a new child node is queried (or created if not found) using the **username** of the _DatabaseUser_ instance (`.child(username)`) and setting the _DatabaseUser_ itself as the value of the queried (or newly created) node (`.setValue(this)`).
+
+Do note that when passing the whole instance of the _DatabaseUser_ class to the `setValue` method, the values which can be accessed through getter method of the _DatabaseUser_ class are sequentially set as "children" of the node on which `setValue` is called.
