@@ -97,5 +97,83 @@ Do note that the naming is to some extent misleading. All of the above "tabs" ar
 
 Do also note that **ViewTab** is of my own creation. I've created this class to bridge the gap between _ViewPager_ and _TabLayout_ classes. This class is actually container, which holds one _ViewPager_ instance and the associated _TabLayout_ instance. It also provides several methods, such as `hide` or `unhide`, to hide or unhide the entire _ViewTab_ instance (achieved by hiding both the _ViewPager_ and the associated _TabLayout_ instance). 
 
+The _ViewTab_ instance which collects additional information for first-time logged-in users is named **afterGoogleSignUpTab**. This instance is set up from withing the `onCreate` method of _LoginActivity_ by calling `configureViewTab((ViewPager) findViewById(R.id.login_after_google_signup_collection), (TabLayout) findViewById(R.id.login_tablayout));` This method first, sets some properties of the input _TabLayout_:
+```java
+ tl.setTabGravity(TabLayout.GRAVITY_FILL);
+ GeneralTools.setTabLayoutMargins(tl, 0, 0, 20, 0);
+```
+Then, it sets up the afterGoogleSignUpTab instance:
+```java
+        afterGoogleSignupTab = new ViewTab(vp, tl);
+        afterGoogleSignupTab.setBackgroundLayout((View) findViewById(R.id.login_viewPagerLayout));
+        afterGoogleSignupTab.hide(); //hidden by default
+        LoginPagerAdapter lpa = new LoginPagerAdapter(getSupportFragmentManager(), afterGoogleSignupTab.getTabCount());
+        afterGoogleSignupTab.configureViewPager(lpa);
+```
+Then, so as to make the ViewPager associated with afterGoogleSignUpTab not discard the fragments which aren't in use (default threshold is 1), `GeneralTools.makeViewPagerNotForget(afterGoogleSignupTab.getViewPager());` is called, which sets the offscreen page limit of the specified _ViewPager_ instance to one less than the number of elements that the adapter for this _ViewPager_ contains (note that the correct number of elements has to be queried through the adapter associated with the _ViewPager_ and not the _ViewPager_ itself, since _ViewPager_ only contains one child and that is the adapter!): `vp.setOffscreenPageLimit(vp.getAdapter().getCount()-1);`
 
+The TabLayout contains three circles (fill is transparent, border is blue), which the user can tap so as to switch between tabs of the ViewPager. To make the user know which tab they are at, the fill inside the correct "circle" has to be set. This is done with the following code:
+```java
+        //this configures that the dot is displayed in the tablayout to indicate which tab the user is currently in
+        final TabSwitcher tabSwitcher = new TabSwitcher(null);
+
+        TabLayout.Tab initialTab = afterGoogleSignupTab.getTabLayout().getTabAt(0);
+        initialTab.setIcon(R.drawable.login_googleregister_tabitem_background_position); //set the position of the first tab
+        tabSwitcher.setTab(initialTab);
+
+        afterGoogleSignupTab.getTabLayout().addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            //called each time a new tab is selected
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+
+                System.out.println("[Neuron.LoginActivity]: Setting viewpager item to tab with position " + tab.getPosition());
+                afterGoogleSignupTab.getViewPager().setCurrentItem(tab.getPosition());
+
+                if(null != tabSwitcher.getTab()) {
+                    tabSwitcher.getTab().setIcon(R.drawable.login_googleregister_tabitem_background);
+                }
+
+                tab.setIcon(R.drawable.login_googleregister_tabitem_background_position);
+                tabSwitcher.setTab(tab);
+
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
+            }
+        });
+
+        afterGoogleSignupTab.getViewPager().addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+            @Override
+            public void onPageScrolled(int i, float v, int i1) {
+
+            }
+
+            //called each time a new page is selected by scrolling to it in viewpager
+            @Override
+            public void onPageSelected(int i) {
+                TabLayout.Tab currentTab = afterGoogleSignupTab.getTabLayout().getTabAt(i);
+
+                afterGoogleSignupTab.getViewPager().setCurrentItem(i);
+
+                if(null != tabSwitcher.getTab()) {
+                    tabSwitcher.getTab().setIcon(R.drawable.login_googleregister_tabitem_background);
+                }
+
+                currentTab.setIcon(R.drawable.login_googleregister_tabitem_background_position);
+                tabSwitcher.setTab(currentTab);
+            }
+
+            @Override
+            public void onPageScrollStateChanged(int i) {
+
+            }
+        });
+```
 
