@@ -176,4 +176,16 @@ The TabLayout contains three circles (fill is transparent, border is blue), whic
             }
         });
 ```
-
+Now, the `onActivityResult(int requestCode, int resultCode, Intent data)` proceeds execution (all of the above processes are followed the call to `LoginNetworking.determineSignInSuccess`). First, a list of all of the fragments is stored in a _List<Fragment>_ instance called **allFragments** by calling: `List<Fragment> allFragments = GeneralTools.findFragmentsInViewPager(afterGoogleSignupTab.getViewPager());`. Then, each of the three fragments used in the ViewTab instance (username, sex, birthday) is cast from _allFragments_ (_UsernameTab_ is at index 0, _SexTab_ at index 1 and _BirthdayTab_ at index 2):
+```java
+UsernameTab usernameFragment = (UsernameTab) allFragments.get(0);
+SexTab sexFragment = (SexTab) allFragments.get(1);
+BirthdayTab birthdayFragment = (BirthdayTab) allFragments.get(2);
+```
+Then, an instance of AfterGoogleSignUpManager is created and started, which is to handle all of the user-related processess during the time of querying additional user information:
+```java
+        afterGoogleSignUpManager = new AfterGoogleSignUpManager(this, afterGoogleSignupTab, (UsernameTab) usernameFragment, (SexTab) sexFragment,
+                (BirthdayTab) birthdayFragment, incompleteDatabaseUser);
+        //start the signup manager
+        afterGoogleSignUpManager.start();
+```
