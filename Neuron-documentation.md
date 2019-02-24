@@ -69,3 +69,20 @@ Then, to actually start the registration process (ie, start listening for change
 * **CheckBox acceptTermsAndPrivacy**: OnCheckedChangeListener is set, which sets the **eligibleAcceptance** field in **registrationEligibility** to true if the state is checked (and false if state of the checkbox is unchecked).
 
 For the register button to work properly, you have to call `setupRegisterButton(final Button registerButton, final Activity currentActivity, final Class targetActivityClass, final FirebaseAuth fbAuth)`. If the register button is clicked (provided that it is enabled after all of the conditions in registrationEligibility are true), first a RegisteredUser instance is constrcuted out of all of the fields needed during the registration process (`registeredUser = RegistrationUtilities.createRegisteredUser(firstName, lastName, username, password, email, male, month, day, year);`). Then, this RegisteredUser instance is authenticated to the server and stored at the database using `RegistrationNetworking.registerUser(currentActivity, targetActivityClass, fbAuth, registeredUser);`. Then, activity specified as **targetActivityClass** is started.
+
+### Registrating with a Google account
+Users can also choose to register using their Google account from the _LoginActivity_ using the **login_google_sign_in_button**. This button is configured from the `cofigureGoogleButton()` method inside _LoginActivity_. When this button is clicked, the method **LoginNetworking.signUserInWithGoogle(Context activityContext, FragmentActivity activity)** is called: 
+```java
+LoginNetworking.signUserInWithGoogle(LoginActivity.this.getBaseContext(), LoginActivity.this);
+```
+This method collects some basic information from Google and then returns code execution to `onActivityResult(int requestCode, int resultCode, Intent data)` of _LoginActivity_ via a google-sign-in-intent (`Intent signInIntent = Auth.GoogleSignInApi.getSignInIntent(googleApiClient);`) and **startActivityForResult** method (`activity.startActivityForResult(signInIntent, RC_SIGN_IN);`).
+
+What follows the above process is the execution of the `onActivityResult(int requestCode, int resultCode, Intent data)` method of _LoginActivity_. This method first tries to construct an incomplete instance of a **DatabaseUser** by calling **determineSignInSuccess(int requestCode, Intent data, final Activity sourceActivity, final Class targetActivityClass, final ViewTab viewTab)**:
+```java
+DatabaseUser incompleteDatabaseUser = LoginNetworking.determineSignInSuccess(requestCode, data, LoginActivity.this, MainActivity.class, afterGoogleSignupTab);
+```
+This method determines the success of the google sign in (if the user has chosen/specified a valid google account), queries the name and email (and id, photo and phoneURL which aren't used yet), calls `firebaseAuthWithGoogle(account, sourceActivity, targetActivityClass, viewTab);` (which attempts to authenticate the google user to the firebase server), and then (after the `firebaseAuthWithGoogle` method is finished) returns the incomplete instance of _DatabaseUser_: `return new DatabaseUser("", accountName, accountEmail, null, null);` (username isn't yet speciefied, as aren't sex or birthday).
+
+The **firebaseAuthWithGoogle(GoogleSignInAccount account , final Activity sourceActivity, final Class targetActivityClass, final ViewTab tab)** method tries to authenticate a google-sign-in user to the firebase servers. If the user is a completely new (ie hasn't logged in with google before), then the specified ViewTab is shown (that is, the **login_after_google_signup_collection**, in my case), which forces the user to specify further data about their account. If the user has already logged in with google before, then this method automatically proceeds to the activity specified by `targetActivityClass`.
+* if the user is new is checked via: `task.getResult().getAdditionalUserInfo().isNewUser()`
+
