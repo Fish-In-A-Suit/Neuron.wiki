@@ -189,3 +189,18 @@ Then, an instance of AfterGoogleSignUpManager is created and started, which is t
         //start the signup manager
         afterGoogleSignUpManager.start();
 ```
+Calling the start method on **afterGoogleSignUpManager** results in that instance to start logging (via several listeners) all three of the _Fragment_s: the _UsernameTab_, _SexTab_ and _BirthdayTab_. The process from here quite resembles the process of checking for eligiblity of the specified data within the standard registration process, just that some of the fields of registrationEligibility are automatically set to true (since the user is logging in with google, which means that fields like name or email eligiblity are automatically true):
+```java
+        registrationEligibility = new RegistrationEligibility();
+        //these all are catered for by google
+        registrationEligibility.setEligibleFirstName(true);
+        registrationEligibility.setEligibleLastName(true);
+        registrationEligibility.setPasswordSufficientLength(true);
+        registrationEligibility.setMatchingPassword(true);
+        registrationEligibility.setEligibleEmail(true);
+        //todo: implement a way for the user to accept license agreement
+        registrationEligibility.setEligibleAcceptance(true);
+```
+If data across all three different _Fragment_s is correctly specified, then all three register buttons on all three fragments are enabled, which allow the user to register to the database.
+
+If any of the register buttons are clicked, then the user instance is first stored on the database by calling `databaseUser.sendDataToDatabase();` and then launching the main activity `GeneralTools.launchNewActivity(context, MainActivity.class);`
