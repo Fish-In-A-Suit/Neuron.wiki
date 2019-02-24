@@ -87,6 +87,7 @@ The **firebaseAuthWithGoogle(GoogleSignInAccount account , final Activity source
 * Note: if the user is new is checked via: `task.getResult().getAdditionalUserInfo().isNewUser()`
 
 **CONSTRUCTION OF THE VIEWTAB WHICH COLLECTS ADDITIONAL USER INFORMATION IF THE GOOGLE-SIGN-IN USER IS NEW**
+
 Google users which are logging in (registering) for the first time lack some information, which is needed to properly store the user on the database. These three pieces of information are the user's **username**, **sex** and **birthday**. 
 
 To collect this information, a _ViewTab_ instance holding three fragments is shown in _LoginActivity_. The _Fragment_s pf the ViewTab (**login_after_google_signup_collection**) are:
