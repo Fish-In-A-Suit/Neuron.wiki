@@ -206,6 +206,8 @@ If data across all three different _Fragment_s is correctly specified, then all 
 
 If any of the register buttons are clicked, then the user instance is first stored on the database by calling `databaseUser.sendDataToDatabase();` and then launching the main activity `GeneralTools.launchNewActivity(context, MainActivity.class);`
 
+TODO: CHECK IF THERE ARE NO EXISTING EMAILS ALREADY STORED ON THE SERVER!!!
+
 ## Storing data on the firebase database
 ### Storing registered user data
 The following five variables are important when it comes to storing data for a user:
