@@ -204,9 +204,9 @@ Calling the start method on **afterGoogleSignUpManager** results in that instanc
 ```
 If data across all three different _Fragment_s is correctly specified, then all three register buttons on all three fragments are enabled, which allow the user to register to the database.
 
-If any of the register buttons are clicked, then the user instance is first stored on the database by calling `databaseUser.sendDataToDatabase();` and then launching the main activity `GeneralTools.launchNewActivity(context, MainActivity.class);`
+If any of the three register buttons are clicked, then the user instance is tried to be sent to the database. After the click on a register button, the method `registerUserToDatabase()` (of class _AfterGoogleSignUpManager_) is called, which in turn calls `DatabaseNetworking.checkForEmailClashesAndSendToDatabase(databaseUser, this);`, where `databaseUser` is an instance of the user with complete information, and `this` refers to the instance of _AfterGoogleSignUpManager_.
 
-TODO: CHECK IF THERE ARE NO EXISTING EMAILS ALREADY STORED ON THE SERVER!!!
+If any of the register buttons are clicked, then the user instance is first stored on the database by calling `databaseUser.sendDataToDatabase();` and then launching the main activity `GeneralTools.launchNewActivity(context, MainActivity.class);`. This method checks for **email collisions** (ie. if the user which is currently registering isn't using an email that is already used by some other account). If no email collisions have been found, then the user's information is sent to the database (`dbUser.sendDataToDatabase();`) and the main activity is started by calling `agsm.updateUI();`. If email clashes have been found (ie. the user is using an email which is already in use by some other account), then: CONTINUE HERE!
 
 ## Storing data on the firebase database
 ### Storing registered user data
