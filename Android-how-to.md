@@ -1192,6 +1192,15 @@ vp.setOffscreenPageLimit(vp.getAdapter().getCount()-1);
 ```
 This sets the offscreenPageLimit to one less than the amount of "pages" (fragments) that are associated with the ViewPager. Note that to get the correct value, you have to first query for the adapter of the ViewPager and it's count (since this is where the fragments are kept). If you are to call `getChildCount()` of the _ViewPager_ itself, it's not going to return the correct value, since the child is the _ViewPager_'s adapter.
 
+### How to make Firebase ignore a public get method of an object
+When sending data from an object to the firebase database, Firebase takes a look at all of the object's public get methods. Sometimes, however, you might want that the object has a get method for some field, but ignore that field when sending other fields of the same object to the firebase database. To achieve this, use the annotation **@Exclude** prior to the method which you want to ignore.
+```java
+@Exclude
+    public String getUsername() {
+        return username;
+    }
+```
+
 ## Github related
 ### Adding your android studio project to github
 * Download git and install it in your system
