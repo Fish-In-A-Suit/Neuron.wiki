@@ -1201,6 +1201,11 @@ When sending data from an object to the firebase database, Firebase takes a look
     }
 ```
 
+### How to create a Fragment
+**Right click on the package** in which you wish to create the source code for the Fragment, choose **New** and then **Fragment (Blank)**. Tick the option to also generate the xml layout definition to create the layout on the go and not bother with it later.
+
+This creates a fragment source code file (.java) and a layout file (.xml) corresponding to this Fragment.
+
 ## Github related
 ### Adding your android studio project to github
 * Download git and install it in your system
