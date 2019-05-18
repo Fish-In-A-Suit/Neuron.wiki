@@ -279,5 +279,79 @@ GeneralTools.setTabLayoutMargins(tl, 0, 0, 20, 0);
 * Then, FTGStab is created from the specified ViewPager and TabLayout. The background layout for FTGStab is also specified (login_FTGS_viewPagerLayout), which will be used for hiding/unhiding the entire thing when necessary:
 
 ```java
+FTGStab = new ViewTab(vp, tl);
+FTGStab.setBackgroundLayout((View) findViewById(R.id.login_FTGS_viewPagerLayout));
+```
 
+* Then, a thing called **LoginPagerAdapter** is created. A _ViewPager_ can flip left and right thorugh pages of data. To specify which data you want to flip through, you have to implement a _PagerAdapter_ to generate the pages that the ViewPager shows. a ViewPager is most commonly used in conjunction with a Fragment. Therefore, an instance (our own subclass of it actually) of **FragmentPagerAdapter** will be used to make the _ViewPager_ display different fragments. In order for the ViewPager to actually know which pages to display, you have to create your own custom child of the _FragmentPagerAdapter_ class. This class is the _LoginPagerAdapter_. It holds all of the four fragments, each of which collects a different piece of information from the user (username - **UsernameFragment**, password - **PasswordFragment**, sex - **SexFragment**, birthday - **BirthdayFragment**) ... _note: see "Creating Fragments" in Android programming to find out how to create Fragments._ Make sure to initialize these fragments in the constructor. Then, also make sure to overridde the `getItem(int i)` method, to return the correct fragment instances (for example, in _LoginPagerAdapter_, item at location 0 always corresponds to the _UsernameFragment_, etc). LoginPagerAdapter also provides a `getCount()` method, to  return the total count of the fragments it contains. LoginPagerAdapter is then supplied to the correct ViewPager by using the method `configureViewPager(FragmentPagerAdapter fpa)` on the FTGStab instance:
+
+```java
+//this code corresponds to the two lines that create the LoginPagerAdapter and supply it to the viewpager
+LoginPagerAdapter lpa = new LoginPagerAdapter(getSupportFragmentManager(), FTGStab.getTabCount());
+FTGStab.configureViewPager(lpa);
+```
+
+```java
+//this is the source code of LoginPagerAdapter
+
+package org.multiverse.alternative;
+
+import android.support.v4.app.Fragment;
+import android.support.v4.app.FragmentManager;
+import android.support.v4.app.FragmentPagerAdapter;
+
+import org.multiverse.registration.firstTimeGoogleSignup.BirthdayFragment;
+import org.multiverse.registration.firstTimeGoogleSignup.PasswordFragment;
+import org.multiverse.registration.firstTimeGoogleSignup.SexFragment;
+import org.multiverse.registration.firstTimeGoogleSignup.UsernameFragment;
+
+/**
+ * Pager adapter used to display tabs if the user decides to sign up with google so as to get user's username, sex and birthday
+ */
+public class LoginPagerAdapter extends FragmentPagerAdapter {
+    int numberOfFragments;
+
+    private UsernameFragment usernameFragment;
+    //todo: integrate passwordFragment
+    private PasswordFragment passwordFragment;
+    private SexFragment sexFragment;
+    private BirthdayFragment birthdayFragment;
+
+    public LoginPagerAdapter(FragmentManager fm, int numberOfFragments) {
+        super(fm);
+        System.out.println("[Neuron.LoginPagerAdapter]: Creating a new LoginPagerAdapter with " + numberOfFragments + " tabs.");
+        this.numberOfFragments = numberOfFragments;
+
+        usernameFragment = new UsernameFragment();
+        passwordFragment = new PasswordFragment();
+        sexFragment = new SexFragment();
+        birthdayFragment = new BirthdayFragment();
+    }
+
+    @Override
+    public Fragment getItem(int i) {
+        switch(i) {
+            case 0:
+                System.out.println("[Neuron.LoginPagerAdapter]: Selected 0. Returning username tab: " + usernameFragment.toString());
+                return usernameFragment;
+            case 1:
+                System.out.println("[Neuron.LoginPagerAdapter]: Selected 1. Returning sex tab: " + passwordFragment.toString());
+                return passwordFragment;
+            case 2:
+                System.out.println("[Neuron.LoginPagerAdapter]: Selected 2. Returning birthday tab: " + sexFragment.toString());
+                return sexFragment;
+            case 3:
+                System.out.println("[Neuron.LoginPagerAdapter]: Selected 3. Returning birthday tab: "+ birthdayFragment.toString());
+                return birthdayFragment;
+            default:
+                System.out.println("[Neuron.LoginPagerAdapter]: Selected " + i + " Returning default null.");
+                return null;
+        }
+    }
+
+    @Override
+    public int getCount() {
+        return numberOfFragments;
+    }
+}
 ```
