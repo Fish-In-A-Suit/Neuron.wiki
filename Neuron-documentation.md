@@ -264,4 +264,20 @@ If the user is logging in with their google account for the first time (this pro
 
 A conjoined class, named **ViewTab** has been created inside org.multiverse.multiversetools (might be subject to change), which joins the ViewPager class and the TabLayout class for easier use (for example, to hide both, the _ViewPager_ and the _ViewTab_, just call the `hide()` method on the ViewTab). This class is represented in LoginActivity as a variable named **FTGStab**.
 
-`FTGStab` 
+`FTGStab` is configured in the `onCreate` method of _LoginActivity_, by calling the method `configureViewTab((ViewPager) findViewById(R.id.login_FTGS_viewpager), (TabLayout) findViewById(R.id.login_FTGS_tablayout));`. This method sets up all of the necessary things regaring the ViewPager, TabLayout and its fragments, should the need arise to collect further information from the user. But before going on, we have to discuss layout of the relevant components inside LoginActivity.
+
+The entire "functionality" for FTGS user-data collection is presented with one _ConstraintLayout_ (which is a part of LoginActivity, of course): **login_FTGS_viewPagerLayout**. This layout contains two children: **login_FTGS_viewpager**, which is reponsible for displaying different fragments to the user, and **login_FTGS_tablayout**, which enables the user to navigate between different fragments by means of clicking on the dots.
+
+Now, off to the `configureViewTab(ViewPager vp, TabLayout tl)` method. The stated bullets point follow the flow of this method sequentially.
+* First, some properties of the TabLayout are changed, so as to position the circles (dots used to navigate between the fragments) nicely:
+
+```java
+tl.setTabGravity(TabLayout.GRAVITY_FILL);
+GeneralTools.setTabLayoutMargins(tl, 0, 0, 20, 0);
+```
+
+* Then, FTGStab is created from the specified ViewPager and TabLayout. The background layout for FTGStab is also specified (login_FTGS_viewPagerLayout), which will be used for hiding/unhiding the entire thing when necessary:
+
+```java
+
+```
