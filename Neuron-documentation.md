@@ -264,4 +264,4 @@ If the user is logging in with their google account for the first time (this pro
 
 A conjoined class, named **ViewTab** has been created inside org.multiverse.multiversetools (might be subject to change), which joins the ViewPager class and the TabLayout class for easier use (for example, to hide both, the _ViewPager_ and the _ViewTab_, just call the `hide()` method on the ViewTab). This class is represented in LoginActivity as a variable named **FTGStab**.
 
-`FTGStab`
+`FTGStab` 
