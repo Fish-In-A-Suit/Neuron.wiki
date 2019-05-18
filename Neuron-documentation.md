@@ -258,3 +258,10 @@ In short, it containts all of the fields which are needed to register a user to 
 First, the reference to the rood node is queried (the **neuron-backbone** node; `DatabaseNetworking.getDatabaseReference()`) and from that node, the child specified under **Constants.DATABASE_USER_DATA_LOCATION** (`"user_data"`) is queried (`.child(Constants.DATABASE_USER_DATA_LOCATION)`) and from that child node, a new child node is queried (or created if not found) using the **username** of the _DatabaseUser_ instance (`.child(username)`) and setting the _DatabaseUser_ itself as the value of the queried (or newly created) node (`.setValue(this)`).
 
 Do note that when passing the whole instance of the _DatabaseUser_ class to the `setValue` method, the values which can be accessed through getter method of the _DatabaseUser_ class are sequentially set as "children" of the node on which `setValue` is called.
+
+# A detailed insight into how the ViewPager inside LoginActivity works
+If the user is logging in with their google account for the first time (this process is from now on called **First-Time Google Sign-Up**, or **FTGS** for short), then the application has to collect further information so that the user can be registered to the database normally. This information includes: **username, password, sex and birthday**. To collect each of the four pieces of information, a `ViewPager` is used in combination with a _TabLayout_, which holds four different Tabs, which are actually Fragments, which are used to gather the aforementioned information about the user.
+
+A conjoined class, named **ViewTab** has been created inside org.multiverse.multiversetools (might be subject to change), which joins the ViewPager class and the TabLayout class for easier use (for example, to hide both, the _ViewPager_ and the _ViewTab_, just call the `hide()` method on the ViewTab). This class is represented in LoginActivity as a variable named **FTGStab**.
+
+`FTGStab`
