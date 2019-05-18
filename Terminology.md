@@ -1,0 +1,1 @@
+**First-Time Google Sign-Up** (**FTGS**) - The entire process of collecting further data about the user, which begins the moment the application detects that the current user (signing up with their google account) is new (ie. hasn't signed up before) and lasts until the user has successfully specified their data and been sent to the database.
