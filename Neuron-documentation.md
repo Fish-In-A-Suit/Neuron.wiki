@@ -312,7 +312,6 @@ public class LoginPagerAdapter extends FragmentPagerAdapter {
     int numberOfFragments;
 
     private UsernameFragment usernameFragment;
-    //todo: integrate passwordFragment
     private PasswordFragment passwordFragment;
     private SexFragment sexFragment;
     private BirthdayFragment birthdayFragment;
@@ -354,4 +353,72 @@ public class LoginPagerAdapter extends FragmentPagerAdapter {
         return numberOfFragments;
     }
 }
+```
+
+* Then, another important method is called, which prevents the viewpager from "forgetting" the state of the fragments which are not currently displayed: `GeneralTools.makeViewPagerNotForget(FTGStab.getViewPager());`
+
+* The following code is responsible for switching between the tabs and setting the icons of the TabLayout correctly, so that the user knows which tab (fragment) they are on:
+
+```java
+//this configures that the dot is displayed in the tablayout to indicate which tab the user is currently in
+        final TabSwitcher tabSwitcher = new TabSwitcher(null);
+
+        TabLayout.Tab initialTab = FTGStab.getTabLayout().getTabAt(0);
+        initialTab.setIcon(R.drawable.login_googleregister_tabitem_background_position); //set the position of the first tab
+        tabSwitcher.setTab(initialTab);
+
+        FTGStab.getTabLayout().addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            //called each time a new tab is selected
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+
+                System.out.println("[Neuron.LoginActivity]: Setting viewpager item to tab with position " + tab.getPosition());
+                FTGStab.getViewPager().setCurrentItem(tab.getPosition());
+
+                if(null != tabSwitcher.getTab()) {
+                    tabSwitcher.getTab().setIcon(R.drawable.login_googleregister_tabitem_background);
+                }
+
+                tab.setIcon(R.drawable.login_googleregister_tabitem_background_position);
+                tabSwitcher.setTab(tab);
+
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
+            }
+        });
+
+        FTGStab.getViewPager().addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+            @Override
+            public void onPageScrolled(int i, float v, int i1) {
+
+            }
+
+            //called each time a new page is selected by scrolling to it in viewpager
+            @Override
+            public void onPageSelected(int i) {
+                TabLayout.Tab currentTab = FTGStab.getTabLayout().getTabAt(i);
+
+                FTGStab.getViewPager().setCurrentItem(i);
+
+                if(null != tabSwitcher.getTab()) {
+                    tabSwitcher.getTab().setIcon(R.drawable.login_googleregister_tabitem_background);
+                }
+
+                currentTab.setIcon(R.drawable.login_googleregister_tabitem_background_position);
+                tabSwitcher.setTab(currentTab);
+            }
+
+            @Override
+            public void onPageScrollStateChanged(int i) {
+
+            }
+        });
 ```
