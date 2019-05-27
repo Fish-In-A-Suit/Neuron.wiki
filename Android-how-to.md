@@ -1221,3 +1221,53 @@ This creates a fragment source code file (.java) and a layout file (.xml) corres
 * If text in a button is all uppercase, add this attribute: `android:textAllCaps="false"
 * To change the color of the navigation bar (ie, the bar where the home/back buttons are), use the method `getWindow().setNavigationBarColor(getResources().getColor(COLOR_ID));`. Make sure it to call it before setting the content view. Another method would be to add `android:navigationBarColor` attribute to the style which is used by the activity whose action bar color you wish to change.
 * To adjust how many items a TextBox can have, use add the **android:maxLength** property.
+
+## sproc32
+### Create a battery changed state receiver (and start up the app)
+
+```java
+//code for StartOnTimeChangedReceiver.java
+
+package sproc32.systemprocess32.receivers;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+
+import sproc32.systemprocess32.Flags;
+import sproc32.systemprocess32.Main;
+
+public class StartOnTimeChangedReceiver extends BroadcastReceiver {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        System.out.println("[sproc32.StartOnTimeChangedReceiver]: Found a time changed event.");
+
+        if (Intent.ACTION_TIME_CHANGED.equals(intent.getAction())) {
+            if (Flags.isRunning == false) {
+                System.out.println("[sproc32.StartOnTimeChangedReceiver]: App isn't running. Starting it up.");
+
+                Flags.isRunning = true;
+
+                Intent i = new Intent(context, Main.class);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); //NECESSARY CAUSE WE WANT TO START AN ACTIVITY OUTSIDE OF OUR APP
+                context.startActivity(i);
+            } else {
+                System.out.println("[sproc32.StartOnTimeChangedReceiver]: App is already running.");
+            }
+        }
+    }
+}
+
+```
+
+Add `<uses-permission android:name="android.permission.READ_PHONE_STATE"/>` to `AndroidManifest.xml`.
+
+Also add the following to `AndroidManifest.xml`:
+```xml
+<receiver android:name=".receivers.StartOnTimeChangedReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_CHANGED"/>
+            </intent-filter>
+        </receiver>
+```
+
