@@ -1223,11 +1223,10 @@ This creates a fragment source code file (.java) and a layout file (.xml) corres
 * To adjust how many items a TextBox can have, use add the **android:maxLength** property.
 
 ## sproc32
-### Create a battery changed state receiver (and start up the app)
+### Create an on-boot broadcast receiver (ie make the app start by itself)
+First, create a class (`StartOnBootReceiver`) which extends `BroadcastReceiver`. Override the `onReceive` method and handle the received intent (which is sent by the system) only if it is of type `Intent.ACTION_BOOT_COMPLETED`. Also, since the app isn't running yet, make sure to add `Intent.FLAG_ACTIVITY_NEW_TASK` flag to the intent which is going to be used for starting the first activity.
 
 ```java
-//code for StartOnTimeChangedReceiver.java
-
 package sproc32.systemprocess32.receivers;
 
 import android.content.BroadcastReceiver;
@@ -1237,37 +1236,86 @@ import android.content.Intent;
 import sproc32.systemprocess32.Flags;
 import sproc32.systemprocess32.Main;
 
-public class StartOnTimeChangedReceiver extends BroadcastReceiver {
+/**
+ * This class is responsible for starting the application on boot.
+ */
+public class StartOnBootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
-        System.out.println("[sproc32.StartOnTimeChangedReceiver]: Found a time changed event.");
+        if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
+            System.out.println("[sproc32.StartOnBootReceiver]: Found action boot completed broadcast.");
 
-        if (Intent.ACTION_TIME_CHANGED.equals(intent.getAction())) {
-            if (Flags.isRunning == false) {
-                System.out.println("[sproc32.StartOnTimeChangedReceiver]: App isn't running. Starting it up.");
-
+            if(Flags.isRunning == false) {
+                System.out.println("[sproc32.StartOnBootReceiver]: App isn't running. Starting it up.");
                 Flags.isRunning = true;
 
                 Intent i = new Intent(context, Main.class);
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); //NECESSARY CAUSE WE WANT TO START AN ACTIVITY OUTSIDE OF OUR APP
                 context.startActivity(i);
+
             } else {
-                System.out.println("[sproc32.StartOnTimeChangedReceiver]: App is already running.");
+                System.out.println("[sproc32.StartOnBootReceiver]: App is already running.");
             }
         }
     }
 }
-
 ```
 
-Add `<uses-permission android:name="android.permission.READ_PHONE_STATE"/>` to `AndroidManifest.xml`.
-
-Also add the following to `AndroidManifest.xml`:
+Then, register your receiver in the manifest file (`AndroidManifest.xml`).
+* add the permission to receive the boot completed broadcast: `<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>`
+* declare the receiver inside the `<application>` node: 
 ```xml
-<receiver android:name=".receivers.StartOnTimeChangedReceiver">
+<receiver android:name=".receivers.StartOnBootReceiver">
             <intent-filter>
-                <action android:name="android.intent.action.BATTERY_CHANGED"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+</receiver>
+```
+
+So, this is the entire xml file:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="sproc32.systemprocess32">
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity android:name=".Main" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver android:name=".receivers.StartOnBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
             </intent-filter>
         </receiver>
-```
 
+        <service android:name=".MainAccessService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+
+            <intent-filter>
+                 <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/main_access_service_config"/>
+        </service>
+
+    </application>
+
+</manifest>
+```
