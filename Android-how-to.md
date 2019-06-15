@@ -1206,6 +1206,8 @@ When sending data from an object to the firebase database, Firebase takes a look
 
 This creates a fragment source code file (.java) and a layout file (.xml) corresponding to this Fragment.
 
+### How to make an application unkillable (restart after unexpected crash)
+
 ## Github related
 ### Adding your android studio project to github
 * Download git and install it in your system
