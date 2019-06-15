@@ -1206,7 +1206,99 @@ When sending data from an object to the firebase database, Firebase takes a look
 
 This creates a fragment source code file (.java) and a layout file (.xml) corresponding to this Fragment.
 
-### How to make an application unkillable (restart after unexpected crash)
+### How to restart application after a crash
+When an Android application starts up, Android creates a single process for your app, running on a single thread of execution called **"main"** (the main thread). When an unexpected exception occurs, the main thread is stopped, then the process running in the main thread is terminated, and that denotes the end of your application's lifecycle. Therefore, to make an application restart after a crash, we are going to have to p**rovide a custom way of dealing with unexpected exceptions for the main thread**.
+
+First, create a child of `Application` class (mine called `MyApplication)`:
+```java
+package com.example.testapp;
+
+import android.app.Application;
+import android.content.Context;
+
+public class MyApplication extends Application {
+    public static MyApplication instance;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        instance = this;
+    }
+
+    @Override
+    public Context getApplicationContext() {
+        return super.getApplicationContext();
+    }
+
+    public static MyApplication getInstance() {
+        return instance;
+    }
+}
+```
+
+Then, create a custom exception handler (mine called `MyExceptionHandler`), which implements the `Thread.UncaughtExceptionHandler` interface. In the overriden `uncaughtException` method, we have to provide a custom implementation so as to start our application again after a crash:
+
+```java
+@Override
+    public void uncaughtException(@NonNull Thread thread, @NonNull Throwable throwable) {
+        Intent intent = new Intent(activity, MainActivity.class);
+        intent.putExtra("crash", true);
+
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+        PendingIntent pendingIntent = PendingIntent.getActivity(MyApplication.getInstance().getBaseContext(), 0, intent, PendingIntent.FLAG_ONE_SHOT);
+
+        AlarmManager am = (AlarmManager) MyApplication.getInstance().getBaseContext().getSystemService(Context.ALARM_SERVICE);
+        am.set(AlarmManager.RTC, System.currentTimeMillis()+100, pendingIntent);
+
+        //finish the previous activity and previous application
+        activity.finish();
+        System.exit(2);
+    }
+```
+
+Then, hook these two classes up in the `MainActivity` class and also provide a button (and set `onClickListener` which calls the `crashMe` method to crash the app intentionally).
+
+```java
+package com.example.testapp;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
+
+public class MainActivity extends AppCompatActivity {
+    Button crash;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        crash = (Button) findViewById(R.id.crashButton);
+        crash.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                crashMe(crash);
+            }
+        });
+
+        Thread.setDefaultUncaughtExceptionHandler(new MyExceptionHandler(this));
+
+        if(getIntent().getBooleanExtra("crash", false)) {
+            Toast.makeText(this, "App restarted after crash", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    public void crashMe(View v) {
+        throw new NullPointerException();
+    }
+}
+```
 
 ## Github related
 ### Adding your android studio project to github
