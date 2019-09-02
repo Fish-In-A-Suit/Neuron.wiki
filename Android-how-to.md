@@ -1300,6 +1300,44 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 
+### Implement app closing logic
+As specified in the Android documentation, it is not guaranteed that `onDestroy()` will be called when exiting your application.
+
+> "There are situations where the system will simply kill the activity's hosting process without calling this method"
+
+Instead, you can create a service which will be notified when the Task your activities are running inside is destroyed.
+
+```java
+public class ClosingService extends Service {
+
+    @Nullable
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        super.onTaskRemoved(rootIntent);
+
+        // Handle application closing
+        fireClosingNotification();
+
+        // Destroy the service
+        stopSelf();
+    }
+}
+```
+
+Declare / register your service in the manifest (within the application tag, but outside any activity tags):
+```xml
+<service android:name=".services.ClosingService"
+             android:stopWithTask="false"/>
+```
+Specifying `stopWithTask="false"` will cause the `onTaskRemoved()` method to be triggered in your service when the task is removed from the Process.
+
+Here you can run your closing application logic, before calling `stopSelf()` to destroy the Service.
+
 ## Github related
 ### Adding your android studio project to github
 * Download git and install it in your system
